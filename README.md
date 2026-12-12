@@ -39,3 +39,7 @@ FPGA (needs yosys, nextpnr-himbaechel, gowin_pack, iverilog):
 python -m fpga.run_tb --w 16 --Ts 0.01 --steps 2000   # RTL against the interpreter
 python -m fpga.build --w 16 --Ts 0.01                 # bitstream
 ```
+
+## License
+
+MIT. See LICENSE.
