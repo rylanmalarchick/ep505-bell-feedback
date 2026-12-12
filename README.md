@@ -8,7 +8,7 @@ continuous Z⊗Z parity measurement, with four local drives.
 
 | Path | Contents |
 |------|----------|
-| `sim/` | Stochastic master equation simulator (Rouchon-Ralph step), feedback laws, observer, hardware hooks (quantizer, hold, delay), fixed-point filter, experiments, figure script |
+| `sim/` | Stochastic master equation simulator (Rouchon-Ralph step), feedback laws (baseline, offset, switching, two-channel), observer, hardware hooks (quantizer, hold, delay), fixed-point filter, experiments, figure script |
 | `verification/` | sympy checks of the model and the derivations, Lean 4 proofs of the Lie-algebra dimensions |
 | `fpga/` | Microcode compiler, Verilog core for the Tang Nano 20K, testbenches, host and hardware-in-the-loop scripts |
 | `tests/` | pytest suite (fast tests by default, `-m slow` for the statistical ones) |
@@ -23,6 +23,8 @@ pip install -r requirements.txt
 python -m pytest -q -m "not slow"          # fast tests
 python -m pytest -q -m slow                # statistical tests (minutes)
 python verification/check_control_model.py # sympy model check
+python verification/check_c2_switch.py     # sympy identities of the two-channel law
+python -m sim.switched --out results       # two-channel law against the offset and switching laws
 python -m sim.make_figures --run --data results --out figs   # all data and figures (~2 h)
 ```
 

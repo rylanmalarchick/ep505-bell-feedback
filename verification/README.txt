@@ -11,8 +11,17 @@ in the report and exits nonzero on a failure. Run from this folder:
     python check_switch.py          escape test for the switching input u_c
     python check_sampled.py         sample-period limit Ts* = 1/(8k), delay limit
     python check_reduction.py       smallest exact linear reductions of the filter
+    python check_c2_switch.py       identities (i) to (vii) of the two-channel law,
+                                    with the input (1,1,1,0) as a negative control
 
 coords_spec.py holds the shared coordinate definitions.
+
+Floating-point companions (numpy, not proofs), for the two-channel law:
+
+    python num_sun2017_transfer.py  conditions of Sun, Kuang, Dong (SMC 2017) on this plant
+    python num_sun2017_c2.py        their condition C.2 fails on the trap set B
+    python num_zk2016_transfer.py   first form of the Zhou-Kuang (2016) Step 1 test
+    python num_c2_switch_scan.py    invariant-subspace Step 1 test over local inputs
 
 Lean 4 (core Lean, no mathlib, toolchain pinned in lean-toolchain),
 Lie-algebra dimensions 6 and 15:

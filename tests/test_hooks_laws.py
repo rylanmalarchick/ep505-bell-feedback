@@ -120,3 +120,55 @@ def test_switching_law_leaves_the_zero_fidelity_set():
     sw = simulate(rho0, Hysteresis(2.0, (1, 1, 1, 0), 0.05, 0.1), Plant(), T=0.5, dt=1e-3, seed=70)
     assert off.F.max() < 1e-12
     assert sw.F[-1].min() > 1e-3
+
+
+# Switched law: two-channel law adapted from Zhou and Kuang (IET CTA 2016)
+def _rand_rho(rng):
+    G = rng.normal(size=(4, 4)) + 1j * rng.normal(size=(4, 4))
+    r = G @ G.conj().T
+    return r / np.trace(r).real
+
+
+def test_switched_damp_term_is_the_proof_term():
+    """Damp mode: u = u0 + k v e / |e|^2 with e = (0,0,1,2) and
+    e . h(x) = 4 v, v = -Tr(i [H2, rho] rho_d), H2 = X2 + 2 Y2."""
+    from sim.laws import Switched
+    X = np.array([[0, 1], [1, 0]], complex); Y = np.array([[0, -1j], [1j, 0]])
+    H2 = np.kron(np.eye(2), X) + 2 * np.kron(np.eye(2), Y)
+    rd = np.outer(C.PHI_PLUS, C.PHI_PLUS.conj())
+    rng = np.random.default_rng(3)
+    law = Switched(k=1.5, gamma=0.1)
+    rhos = np.stack([_rand_rho(rng) for _ in range(20)])
+    rhos = rhos[C.fidelity(rhos, C.PHI_PLUS) >= 0.1]  # start in damp mode
+    law.reset(len(rhos))
+    u = law(C.to_x(rhos))
+    v = np.array([-np.trace(1j * (H2 @ r - r @ H2) @ rd).real for r in rhos])
+    expect = C.U_0 + 1.5 * (4 * v / 5)[:, None] * np.array([0, 0, 1, 2])
+    assert np.allclose(u, expect, atol=1e-13)
+
+
+def test_switched_modes_and_start_rule():
+    from sim.laws import Switched
+    law = Switched(k=1.0, gamma=0.1)  # f_low = 0.05, f_high = 0.1
+    u_c = np.array([1.0, 0.0, 0.0, 2.0])
+
+    def x_with_F(F):
+        return ((4 * F - 1) / 3 * C.X_BAR)[None]
+
+    law.reset(1)
+    assert np.array_equal(law(x_with_F(0.08))[0], u_c)  # start in band: constant
+    assert np.array_equal(law(x_with_F(0.06))[0], u_c)  # keep constant
+    assert not np.array_equal(law(x_with_F(0.10))[0], u_c)  # F >= gamma: damp
+    assert not np.array_equal(law(x_with_F(0.06))[0], u_c)  # band: keep damp
+    assert np.array_equal(law(x_with_F(0.05))[0], u_c)  # F <= gamma/2: constant
+    assert law.n_switch[0] == 2
+    law.reset(1)
+    assert not np.array_equal(law(x_with_F(0.5))[0], u_c)  # start above gamma: damp
+    assert law.n_switch[0] == 0
+
+
+def test_switched_rejects_gamma_out_of_range():
+    from sim.laws import Switched
+    for g in (0.0, 0.25, 0.3):
+        with pytest.raises(ValueError):
+            Switched(k=1.0, gamma=g)
