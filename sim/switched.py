@@ -16,12 +16,12 @@ Starts:
 For each (law, start, k): P(F > 0.99) at T with a 95% Wilson interval,
 P(F < 0.01) at T, median first record time with F > 0.99 (inf if never),
 and for the switched law the mean and max switch count.
-Writes <out>/switched.npz.
+Writes <out>/<name>.npz (default name: switched).
 
     python -m sim.switched --out results
 
 Tail run (only the switched law, longer T):
-    python -m sim.switched --laws switched --T 400 --out results
+    python -m sim.switched --laws switched --T 400 --name switched_tail --out results
 """
 import argparse
 import itertools
@@ -91,6 +91,7 @@ def main():
     ap.add_argument("--N", type=int, default=500)
     ap.add_argument("--workers", type=int, default=min(10, os.cpu_count() or 1))
     ap.add_argument("--laws", nargs="+", default=list(LAWS), choices=LAWS)
+    ap.add_argument("--name", default="switched", help="output file stem")
     args = ap.parse_args()
     laws = tuple(args.laws)
     grid = list(itertools.product(laws, STARTS, K_GRID))
@@ -110,13 +111,13 @@ def main():
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     shape = (len(laws), len(STARTS), len(K_GRID), N)
-    np.savez(out / "switched.npz", laws=np.array(laws), starts=np.array(STARTS),
+    np.savez(out / f"{args.name}.npz", laws=np.array(laws), starts=np.array(STARTS),
              k=np.array(K_GRID), gamma=GAMMA,
              F_final=np.stack([o[0] for o in outs]).reshape(shape),
              t99=np.stack([o[1] for o in outs]).reshape(shape),
              n_switch=np.stack([o[2] for o in outs]).reshape(shape),
              T=args.T, N=N, DT=DT, SEED=SEED, commit=sha)
-    print(f"wrote {out / 'switched.npz'}")
+    print(f"wrote {out / (args.name + '.npz')}")
 
 
 if __name__ == "__main__":

@@ -6,7 +6,8 @@
 two hours. Without --run, the script reads the .npz files in
 <data>. Some runs make no figure: their data feed tables in the report, and
 tools/report_numbers.py prints them. Not in --run: the reinforcement-learning
-runs (sim.phase6d, GPU) and the board runs (fpga.hil, needs the board).
+runs (sim.phase6d, GPU), the GPU k sweep (sim.gpu_ksweep), and the board
+runs (fpga.hil, needs the board).
 
 Figure 1 (fig1_paths): F(t), 20 sample paths and the mean of N, baseline
     law and offset law, from |00> and from the random pure state haar_0.
@@ -318,6 +319,8 @@ RUNS = (
     ("phase6c", ["--part", "ts"]), ("phase6c", ["--part", "flip"]), ("phase6c", ["--part", "delay"]),
     ("phase6h", ["--part", "lyap"]), ("phase6h", ["--part", "lyap2"]), ("phase6h", ["--part", "switch"]),
     ("phase6h", ["--part", "coherent"]), ("phase6h", ["--part", "quant"]),
+    ("phase7r", ["--part", "ksweep"]), ("phase7r", ["--part", "params"]), ("phase7r", ["--part", "delay2"]),
+    ("switched", []), ("switched", ["--laws", "switched", "--T", "400", "--name", "switched_tail"]),
 )
 
 

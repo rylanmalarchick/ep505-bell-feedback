@@ -190,11 +190,34 @@ def hil(d):
               f"recoveries {rec:g}")
 
 
+def switched(d, tail):
+    print("== Two-channel law (Table twochannel). N =", int(d["N"]), "T =", float(d["T"]),
+          "gamma =", float(d["gamma"]))
+    laws, starts, ks = list(d["laws"]), list(d["starts"]), d["k"]
+    for law in laws:
+        i = laws.index(law)
+        for j, st in enumerate(starts):
+            for kk, k in enumerate(ks):
+                F = d["F_final"][i, j, kk]
+                print(f"{law:10s} {st:9s} k = {k:4.2f}: P(F>0.99) = {np.mean(F > 0.99):.3f}, "
+                      f"P(F<0.01) = {np.mean(F < 0.01):.3f}")
+    if tail is None:
+        return
+    i = list(tail["laws"]).index("switched")
+    F, t99, n = tail["F_final"][i], tail["t99"][i], tail["n_switch"][i]
+    print(f"tail T = {float(tail['T'])}: all F > 0.99: {bool((F > 0.99).all())}, "
+          f"runs with t99 > 80: {int((t99 > 80).sum())} of {F.size}, slowest t99 = {t99.max():.1f}, "
+          f"99th percentile = {np.percentile(t99, 99):.1f}, max mode changes = {int(n.max())}")
+    for j, st in enumerate(tail["starts"]):
+        print(f"tail {st:9s} mean mode changes: " +
+              ", ".join(f"k = {k:4.2f}: {n[j, kk].mean():.1f}" for kk, k in enumerate(tail["k"])))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", required=True, help="directory with every .npz of make_figures --run")
     ap.add_argument("--escape", help="escape.npz, if it is not in --data")
-    ap.add_argument("--p7r", help="directory with phase7r_*.npz")
+    ap.add_argument("--p7r", help="directory with phase7r_*.npz, if they are not in --data")
     ap.add_argument("--gpu", help="gpu_ksweep.npz")
     ap.add_argument("--ppo", help="phase6d_eval_p1.npz")
     ap.add_argument("--hil", help="hil.npz of the board sweep")
@@ -223,8 +246,10 @@ def main():
     names = ("phase6h_lyap", "phase6h_lyap2", "phase6h_coherent", "phase6h_switch", "phase6h_quant")
     if all(get(n) is not None for n in names):
         zero6h(*(get(n) for n in names))
-    if args.p7r:
-        p7 = Path(args.p7r)
+    if get("switched") is not None:
+        switched(get("switched"), get("switched_tail"))
+    if args.p7r or get("phase7r_ksweep") is not None:
+        p7 = Path(args.p7r) if args.p7r else data
         ksweep7r(np.load(p7 / "phase7r_ksweep.npz"), np.load(args.gpu) if args.gpu else None)
         params7r(np.load(p7 / "phase7r_params.npz"))
         delay7r(np.load(p7 / "phase7r_delay2.npz"))

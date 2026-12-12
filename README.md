@@ -16,6 +16,8 @@ continuous Z⊗Z parity measurement, with four local drives.
 
 ## Run
 
+REPRODUCE.md maps the figures and tables of the paper to commands and data files.
+
 Python 3.12 with the packages in `requirements.txt`.
 
 ```
@@ -25,7 +27,8 @@ python -m pytest -q -m slow                # statistical tests (minutes)
 python verification/check_control_model.py # sympy model check
 python verification/check_c2_switch.py     # sympy identities of the two-channel law
 python -m sim.switched --out results       # two-channel law against the offset and switching laws
-python -m sim.make_figures --run --data results --out figs   # all data and figures (~2 h)
+python -m sim.make_figures --run --data results --out figs   # all simulation data and figures (2 to 3 h)
+python tools/report_numbers.py --data results               # the numbers the paper quotes
 ```
 
 Lean proofs: `cd verification && lean EP505Brackets.lean && lean EP505Su4.lean` (core Lean 4 v4.30.0, no mathlib).
