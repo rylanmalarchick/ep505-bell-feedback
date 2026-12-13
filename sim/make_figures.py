@@ -22,7 +22,7 @@ Figure 6 (fig6_fixed): P(F > 0.99) at T against the word length of the
     fixed-point filter at three (Ts, tau) points, with the float filter as
     the reference.
 Figure 7 (fig7_limits): (a) the hold limit, P(F > 0.99) against Ts / (1/(8k))
-    for k = 1, 2, 4; (b) the delay limit, perfect observer against the filter
+    for k = 1, 2, 4; (b) the delay limit, exact observer against the filter
     fed the undelayed command.
 Figure 8 (fig8_exponent): transverse exponent of F next to {F = 0} against k.
 Figure 9 (fig9_half): half-parity model, P(F > 0.99) at T = 200 per start,
@@ -57,7 +57,7 @@ plt.rcParams.update({
 
 def fig1_paths(d, out):
     t = d["t"]
-    starts = (("00", "|00>"), ("haar_0", "random state haar_0"))
+    starts = (("00", r"$|00\rangle$"), ("haar_0", "a Haar-random pure state"))
     fig, axes = plt.subplots(2, 2, figsize=(7.0, 3.6), sharex=True, sharey=True)
     for r, law in enumerate(("baseline", "offset")):
         for c, (state, name) in enumerate(starts):
@@ -134,7 +134,7 @@ def fig4_sweep(d, out):
             for j in range(len(tau)):
                 v = p99[i, j, iw]
                 ax.text(j, i, f"{v:.2f}"[1:] if v < 1 else "1", ha="center", va="center",
-                        fontsize=5.5, color="white" if v > 0.6 else INK)
+                        fontsize=6.5, color="white" if v > 0.6 else INK)
         ax.set_xticks(range(len(tau)), [f"{x:g}" for x in tau], rotation=60)
         ax.set_yticks(range(len(Ts)), [f"{x:g}" for x in Ts])
         ax.set_xlabel(r"delay $\tau$")
@@ -145,8 +145,6 @@ def fig4_sweep(d, out):
     cb = fig.colorbar(im, ax=axes, fraction=0.02, pad=0.01)
     cb.set_label(f"P(F > 0.99) at T = {float(d['T']):g}")
     cb.outline.set_visible(False)
-    fig.suptitle(f"N = {int(d['N'])} per cell, full scale {float(d['UMAX']):g}", fontsize=8,
-                 color=INK, x=0.01, ha="left")
     save(fig, out, "fig4_sweep")
 
 
@@ -165,8 +163,6 @@ def fig5_wline(d, out):
     ax.set_ylim(-0.02, 1.02)
     ax.grid(axis="y", color=GRID, lw=0.5)
     ax.legend(loc="lower right", frameon=False)
-    ax.set_title(f"N = {int(d['N'])} per point, full scale {float(d['UMAX']):g}", fontsize=8,
-                 color=INK, loc="left")
     fig.tight_layout()
     save(fig, out, "fig5_wline")
 
@@ -190,8 +186,6 @@ def fig6_fixed(d, out):
         ax.set_title(rf"$T_s$ = {Ts:g}, $\tau$ = {tau:g}", fontsize=8, color=INK, loc="left")
     axes[0].set_ylabel(f"P(F > 0.99) at T = {float(d['T']):g}")
     axes[-1].legend(loc="lower right", frameon=False)
-    fig.suptitle(f"N = {int(d['N'])} per point, command {int(d['WC'])} bits", fontsize=8,
-                 color=INK, x=0.01, ha="left")
     fig.tight_layout()
     save(fig, out, "fig6_fixed")
 
@@ -210,9 +204,9 @@ def fig7_limits(flip, delay, out):
     a1.set_xlabel(r"$T_s \,/\, (1/(8k))$")
     a1.set_ylabel(f"P(F > 0.99) at T = {float(flip['T']):g}")
     a1.legend(loc="lower left", frameon=False)
-    a1.set_title("(a) hold, perfect observer", fontsize=8, color=INK, loc="left")
+    a1.set_title("(a) hold, exact observer", fontsize=8, color=INK, loc="left")
     rows = delay["rows"]  # tau, is_filter, p99, lo, hi
-    for flt, lab, col, mk in ((0, "perfect observer", COLOR["baseline"], "s"),
+    for flt, lab, col, mk in ((0, "exact observer", COLOR["baseline"], "s"),
                               (1, "filter, undelayed command", COLOR["offset"], "o")):
         r = rows[rows[:, 1] == flt]
         a2.errorbar(r[:, 0], r[:, 2], yerr=np.clip([r[:, 2] - r[:, 3], r[:, 4] - r[:, 2]], 0, None), color=col,
@@ -259,7 +253,6 @@ def fig8_exponent(lyap, lyap2, out):
     ax.set_ylabel(r"exponent $\lambda$ of F (1/time)")
     ax.grid(axis="y", color=GRID, lw=0.5)
     ax.legend(loc="upper left", frameon=False)
-    ax.set_title(f"N = {int(lyap['N'])} runs per point", fontsize=8, color=INK, loc="left")
     fig.tight_layout()
     save(fig, out, "fig8_exponent")
 
@@ -305,7 +298,6 @@ def fig10_rl(rl_dir, out):
         ax.set_ylim(-0.02, 1.02)
         ax.grid(axis="y", color=GRID, lw=0.5)
     a1.legend(loc="center right", frameon=False)
-    a1.set_title("three seeds per policy", fontsize=8, color=INK, loc="left")
     fig.tight_layout()
     save(fig, out, "fig10_rl")
 
