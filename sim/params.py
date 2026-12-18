@@ -18,10 +18,13 @@ class Plant:
     M: float = 1.0  # measurement strength, L = sqrt(M) ZZ
     eta: float = 0.3  # detector efficiency, in (0, 1]
     meas: str = "ZZ"  # measured operator: "ZZ" or "half"
+    gamma_deph: float = 0.0  # unmeasured dephasing, L_i = sqrt(gamma_deph) Z_i on each qubit
 
     def __post_init__(self):
         if self.meas not in ("ZZ", "half"):
             raise ValueError(f"meas must be 'ZZ' or 'half', not {self.meas!r}")
+        if self.gamma_deph < 0:
+            raise ValueError("gamma_deph must be >= 0")
 
     @property
     def c(self) -> float:

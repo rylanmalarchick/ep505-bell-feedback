@@ -3,6 +3,8 @@
     d rho = -i [H, rho] dt + D[L] rho dt + sqrt(eta) G[L] rho dW
     dy    = 2 sqrt(eta) Tr(L rho) dt + dW
     H     = omega ZZ + sum_j u_j H_j
+    Optional unmeasured dephasing (Plant.gamma_deph = g > 0) adds
+    D[sqrt(g) ZI] rho + D[sqrt(g) IZ] rho to the drift.
     L     = sqrt(M) ZZ (full parity, dy = c p1 dt + dW) or
             sqrt(M) (ZI + IZ) / 2 (half parity), set by Plant.meas
 
@@ -18,6 +20,9 @@ trajectories: rho (N, 4, 4), u (N, 4), dy and dW (N,).
 import numpy as np
 
 from .coords import H_J, HALF, I4, ZZ, p1
+
+ZI = np.diag([1, 1, -1, -1]).astype(complex)
+IZ = np.diag([1, -1, 1, -1]).astype(complex)
 from .params import Plant
 
 
@@ -40,7 +45,14 @@ def kraus_step(rho: np.ndarray, H: np.ndarray, dy: np.ndarray, dt: float,
     K = (I4 + (-1j * H - 0.5 * L2) * dt
          + np.sqrt(eta) * L * dyc
          + 0.5 * eta * L2 * (dyc**2 - dt))
+    if prm.gamma_deph > 0:
+        # Unmeasured channels L_i = sqrt(g) Z_i: K gets -(1/2) sum L_i^2 dt = -g dt I,
+        # and the map gets + g dt (Z1 rho Z1 + Z2 rho Z2).
+        g = prm.gamma_deph
+        K = K - g * dt * I4
     out = K @ rho @ K.conj().transpose(0, 2, 1) + (1 - eta) * dt * (L @ rho @ L)
+    if prm.gamma_deph > 0:
+        out = out + g * dt * (ZI @ rho @ ZI + IZ @ rho @ IZ)
     out = 0.5 * (out + out.conj().transpose(0, 2, 1))
     return out / np.einsum("nii->n", out).real[:, None, None]
 

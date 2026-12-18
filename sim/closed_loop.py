@@ -57,13 +57,16 @@ def _whole_steps(value: float, dt: float, name: str) -> int:
 def simulate(rho0: np.ndarray, law, prm: Plant, T: float, dt: float, seed: int,
              rho_hat0: np.ndarray | None = None, hooks: Hooks = Hooks(),
              record_every: int = 1, dW: np.ndarray | None = None,
-             check_physical: bool = False, target: np.ndarray = PHI_PLUS) -> Result:
+             check_physical: bool = False, target: np.ndarray = PHI_PLUS,
+             prm_obs: Plant | None = None) -> Result:
     """Run N trajectories from rho0 (N, 4, 4) for time T.
 
     target: the state whose fidelity F the result records (Phi+ by default).
 
     dW: optional Wiener increments, shape (T/dt, N). If None, they are drawn
     from numpy default_rng(seed) one step at a time.
+    prm_obs: the parameters the separate observer uses (a filter model
+    error). None means the plant parameters prm.
     check_physical: compute the trace error and the smallest eigenvalue of
     rho at every step (costs one eigvalsh per step).
     """
@@ -115,7 +118,7 @@ def simulate(rho0: np.ndarray, law, prm: Plant, T: float, dt: float, seed: int,
         rho, dy = plant_step(rho, u, dWk, dt, prm)
         dy_acc += dy
         if rho_hat is not None and (k + 1) % n_s == 0:
-            rho_hat = observer_step(rho_hat, v, dy_acc, Ts, prm)
+            rho_hat = observer_step(rho_hat, v, dy_acc, Ts, prm if prm_obs is None else prm_obs)
             dy_acc = np.zeros(N)
         if check_physical:
             max_tr = max(max_tr, float(np.abs(np.einsum("nii->n", rho) - 1).max()))
