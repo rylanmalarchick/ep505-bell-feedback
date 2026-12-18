@@ -11,6 +11,9 @@
 #   tools/vega.sh log <name> [lines]  tail of the job log
 #   tools/vega.sh fetch <name>        copy the run directory to runs/<name>
 #
+# Env for run: VEGA_NODE=cn01 pins the job to one node. VEGA_DRYRUN=1 prints
+# the PBS script and exits without contacting Vega.
+#
 # Vega layout:
 #   ~/ep505-runs/<name>/  src/ (clone at SHA), <name>.pbs, log.txt, meta.txt,
 #                         pbs.log, exit_code (written when the job ends)
@@ -40,6 +43,7 @@ run)
     [[ $queue =~ ^(shortq|normalq|longq)$ ]] || die "queue must be shortq, normalq, or longq"
     [[ $wall =~ ^[0-9]{2}:[0-9]{2}:[0-9]{2}$ ]] || die "walltime must be HH:MM:SS"
     [[ $ppn =~ ^[0-9]+$ ]] && (( ppn >= 1 && ppn <= 192 )) || die "ppn must be 1 to 192"
+    [[ -z ${VEGA_NODE:-} || $VEGA_NODE =~ ^cn[0-9]{2}$ ]] || die "VEGA_NODE must look like cn01"
     [[ -z $(git status --porcelain) ]] || die "working tree is dirty. Commit first."
     sha=$(git rev-parse HEAD)
     tmp=$(mktemp -d)
@@ -51,7 +55,7 @@ run)
         echo '#!/bin/bash'
         echo "#PBS -N ep505-$name"
         echo "#PBS -q $queue"
-        echo "#PBS -l nodes=1:ppn=$ppn"
+        echo "#PBS -l nodes=${VEGA_NODE:-1}:ppn=$ppn"
         echo "#PBS -l walltime=$wall"
         echo '#PBS -j oe'
         echo "#PBS -o $dir/pbs.log"
@@ -67,6 +71,7 @@ run)
         echo "echo \"end: \$(date -Is)\" >> $dir/meta.txt"
         echo "echo \$rc > $dir/exit_code"
     } > "$tmp/$name.pbs"
+    if [[ -n ${VEGA_DRYRUN:-} ]]; then cat "$tmp/$name.pbs"; exit 0; fi
     "${SSH[@]}" "test ! -e $dir && mkdir -p $dir" || die "run dir exists on Vega: $dir"
     timeout 600 scp -q "${OPTS[@]}" "$tmp/src.bundle" "$tmp/$name.pbs" "$HOST:$dir/"
     "${SSH[@]}" bash -s -- "$dir" "$name" "$sha" "$queue" "$wall" "$ppn" "$(printf %q "$job")" <<'REMOTE'
