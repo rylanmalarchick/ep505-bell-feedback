@@ -17,10 +17,10 @@ perfect observer unless stated.
               of the top Lyapunov exponent of F along the set.
 --part switch Offset law against the switching law (sim.laws.Hysteresis,
               u_c = (1, 1, 1, 0), F_LOW, F_HIGH) from Phi-, Psi+ (both F = 0)
-              and the eps = 1e-4 start of Table IV, k in (0.25, 2), T = 80.
+              and the eps = 1e-4 start of Table XIV, k in (0.25, 2), T = 80.
               verification/check_switch.py: u_c leaves no face of {F = 0}
               invariant.
---part coherent  Test of the exponent: the Table IV start (incoherent: it
+--part coherent  Test of the exponent: the Table XIV start (incoherent: it
               adds Phi+ population but no coherence) against a coherent start
               psi = sqrt(1 - delta) Phi- + sqrt(delta) Phi+, delta = 1e-6.
               Offset law, k in K_COH, T = 200, N = 200. Records the first

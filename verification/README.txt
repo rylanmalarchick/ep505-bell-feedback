@@ -1,8 +1,8 @@
 Verification of the analytical claims
 =====================================
 
-sympy scripts (exact arithmetic). Each asserts the identities tagged [S]
-in the report and exits nonzero on a failure. Run from this folder:
+sympy scripts (exact arithmetic). Each asserts identities that the paper
+uses and exits nonzero on a failure. Run from this folder.
 
     python check_control_model.py   model equations from the SME
     python check_derivations.py     fidelity identity, closures, Lie-algebra dimensions
@@ -19,7 +19,7 @@ coords_spec.py holds the shared coordinate definitions.
 Floating-point companions (numpy, not proofs), for the two-channel law:
 
     python num_sun2017_transfer.py  conditions of Sun, Kuang, Dong (SMC 2017) on this plant
-    python num_sun2017_c2.py        their condition C.2 fails on the trap set B
+    python num_sun2017_c2.py        their condition C.2 fails on the invariant set B
     python num_zk2016_transfer.py   first form of the Zhou-Kuang (2016) Step 1 test
     python num_c2_switch_scan.py    invariant-subspace Step 1 test over local inputs
 

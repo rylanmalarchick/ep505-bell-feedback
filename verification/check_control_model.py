@@ -1,4 +1,4 @@
-"""Exact symbolic checks for the control model of the report.
+"""Exact symbolic checks for the control model of the paper.
 
 Builds the control-form model from the stochastic master equation and
 asserts every equation stated in the document. Writes the matrices used

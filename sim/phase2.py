@@ -26,7 +26,7 @@ from .coords import PHI_MINUS
 from .laws import Baseline, Offset
 from .params import Plant
 
-K = 2.0  # feedback gain, both laws (pilot p2-pilot-gain: best P(F>0.99) at t=40)
+K = 2.0  # feedback gain, both laws (a pilot gain scan gave the best P(F>0.99) at t=40)
 T = 40.0  # horizon (pilot: offset law, k = 2, reaches P(F>0.99) = 1.000 by t = 40)
 N = 500  # trajectories per (law, state)
 DT = 1e-3  # step (test 1.6d)

@@ -3,7 +3,7 @@
 A reduced filter keeps d coordinates y = Pi x, where the rows of Pi (d x 15)
 are an orthonormal basis of a subspace V of functionals. It estimates
 x_hat = Pi^T y, so the coordinates outside V are set to zero. Projecting
-the observer equation of the report (eq. "observer") onto V gives
+the observer equation of the paper onto V gives
 
     dy = (Ar + sum_j u_j Br_j) y dt + c (Pi e1 + Sr y - p1_hat y) (dy_out - c p1_hat dt),
     Ar = Pi A0 Pi^T,  Br_j = Pi B_j Pi^T,  Sr = Pi S~ Pi^T,  p1_hat = e1^T Pi^T y,

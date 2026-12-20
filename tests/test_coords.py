@@ -1,4 +1,4 @@
-"""sim/coords.py against the control model in the report."""
+"""sim/coords.py against the control model of the paper."""
 import numpy as np
 
 from sim import coords as C

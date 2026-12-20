@@ -1,6 +1,6 @@
 """Check: does Sun-Kuang-Dong (IEEE SMC 2017) meet condition C.2 of
 Vu-Ge-Lee (IEEE CDC 2015) Theorem 1 on this plant?  C.2 needs L V1 <= -W(x) with W
-positive definite on Phi1 = {F >= gamma}.  Test on the trap set
+positive definite on Phi1 = {F >= gamma}.  Test on the invariant set
 B = {rho : rho Phi+ = F Phi+}."""
 import numpy as np
 rng = np.random.default_rng(0)

@@ -2,7 +2,7 @@
 
 Start (1 - eps)|Phi-><Phi-| + eps I/4 with eps = 1e-4, offset law k = 0.25,
 N = 40, T = 10, seed 9001. Prints the median of F at t = 0, 1, ..., 10.
-Report: Section IV-C, the decay of the population without coherence.
+Not quoted in the paper. Shows the decay of the population without coherence.
 
     python tools/escape_population.py
 """

@@ -1,6 +1,6 @@
 /-
 Kernel-checked verification of the Lie-algebra claims in
-the project report. Core Lean 4 only, no mathlib;
+the paper. Core Lean 4 only, no mathlib;
 every theorem closes by `decide`, so the Lean kernel evaluates the
 arithmetic itself.
 

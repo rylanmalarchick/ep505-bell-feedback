@@ -1,6 +1,6 @@
 """Hardware hooks between the controller and the plant.
 
-Order in the loop (report, Sec. "Hardware hooks"):
+Order in the loop (paper, subsection "Hardware hooks"):
     controller -> quantizer -> hold (Ts) -> delay (tau) -> actuator -> plant
 
 quantize and actuator_step are pure functions. DelayLine holds a ring

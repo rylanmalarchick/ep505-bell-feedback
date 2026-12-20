@@ -90,7 +90,7 @@ r00 = sp.zeros(4)
 r00[0, 0] = r00[3, 3] = sp.Rational(1, 2)
 check("5. (|00><00| + |11><11|)/2 lies in B", sp.simplify(perp * r00 * phi_p).is_zero_matrix)
 r_eps = (1 - sp.Symbol("e")) * sp.Matrix([1, 0, 0, -1]) * sp.Matrix([1, 0, 0, -1]).T / 2 + sp.Symbol("e") * sp.eye(4) / 4
-check("5. the Table IV start (1 - eps) Phi- + eps I/4 lies in B", sp.simplify(perp * r_eps * phi_p).is_zero_matrix)
+check("5. the Table XIV start (1 - eps) Phi- + eps I/4 lies in B", sp.simplify(perp * r_eps * phi_p).is_zero_matrix)
 print("\nall checks passed")
 
 # 6. Everywhere on the state set (not only on B): H(u0) commutes with the

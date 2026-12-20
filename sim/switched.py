@@ -9,9 +9,9 @@ Laws (perfect observer, Phase 2 plant, dt = 1e-3):
 Starts:
   phi_minus  Phi- exactly (F = 0, on the invariant face)
   psi_plus   Psi+ exactly (F = 0, closed-loop equilibrium of the offset law)
-  eps1e-4    (1 - eps) Phi- + eps I / 4, eps = 1e-4 (Table IV start)
+  eps1e-4    (1 - eps) Phi- + eps I / 4, eps = 1e-4 (start of Table XIV)
   ket00      |00> (F = 1/2)
-  trapB      (1 - delta) Phi+ + delta Psi+, delta = 0.1 (in the trap set B, F = 0.9)
+  trapB      (1 - delta) Phi+ + delta Psi+, delta = 0.1 (in the invariant set B, F = 0.9)
 
 For each (law, start, k): P(F > 0.99) at T with a 95% Wilson interval,
 P(F < 0.01) at T, median first record time with F > 0.99 (inf if never),

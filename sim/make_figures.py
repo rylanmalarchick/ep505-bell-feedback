@@ -1,10 +1,10 @@
-"""Build the report figures from saved simulation data.
+"""Build the paper figures from saved simulation data.
 
-    python -m sim.make_figures [--data results] [--out report/figs] [--run]
+    python -m sim.make_figures [--data results] [--out figs] [--run]
 
 --run first regenerates all simulation data (RUNS below). That takes about
 two hours. Without --run, the script reads the .npz files in
-<data>. Some runs make no figure: their data feed tables in the report, and
+<data>. Some runs make no figure. Their data feed tables in the paper, and
 tools/report_numbers.py prints them. Not in --run: the reinforcement-learning
 runs (sim.phase6d, GPU), the GPU k sweep (sim.gpu_ksweep), and the board
 runs (fpga.hil, needs the board).
@@ -327,7 +327,7 @@ def save(fig, out, name):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="results")
-    ap.add_argument("--out", default="report/figs")
+    ap.add_argument("--out", default="figs")
     ap.add_argument("--run", action="store_true", help="regenerate the data first (slow)")
     ap.add_argument("--rl", default=None, help="directory with the curve_*.npy files of sim.phase6d (Figure 10)")
     ap.add_argument("--workers", type=int, default=None, help="worker processes for each run (default: each module decides)")

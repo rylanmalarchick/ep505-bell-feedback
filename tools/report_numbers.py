@@ -1,4 +1,4 @@
-"""Print the numbers that the report quotes, from the saved run data.
+"""Print the numbers that the paper quotes, from the saved run data.
 
     python tools/report_numbers.py --data <dir with phase2.npz, phase3_*.npz> [--escape <escape.npz>]
         [--p7r <dir>] [--gpu <gpu_ksweep.npz>] [--ppo <phase6d_eval_p1.npz>] [--hil <hil.npz>]

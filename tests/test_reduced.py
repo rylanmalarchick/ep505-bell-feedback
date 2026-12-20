@@ -20,7 +20,7 @@ def test_subspace_dimensions_match_exact_closure():
 
 def test_full_reduced_filter_is_the_euler_observer():
     """With Pi = I one step equals x + f dt + b(x) (dy - c p1 dt), with f and b
-    built here from the model matrices (report eqs. plant and observer)."""
+    built here from the model matrices (the plant and observer equations of the paper)."""
     rng = np.random.default_rng(60)
     x = C.to_x(random_states(16, seed=61))
     u = rng.normal(size=(16, 4))

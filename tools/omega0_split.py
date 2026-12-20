@@ -3,7 +3,7 @@
 k = 2, eta = 0.3, N = 200, seed 5. Prints the fraction of runs with
 F > 0.99 and with F < 0.01 at T, and for the runs with F < 0.01 the
 smallest population of span{Phi-, Psi-} (the face F2).
-Report: Section IV-C, the plant sweep.
+Paper: Section VI-C, the plant sweep at omega = 0.
 
     python tools/omega0_split.py
 """
